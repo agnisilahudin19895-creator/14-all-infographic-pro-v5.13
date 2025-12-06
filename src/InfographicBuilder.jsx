@@ -855,32 +855,34 @@ export default function InfographicBuilder() {
           <section className={`rounded-3xl overflow-hidden relative border ${theme.card} ${sectionColors.input}`}>
             <div className={`px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-3 ${theme.sectionHeader}`}>
                 <h2 className={`text-lg font-black flex items-center gap-3 ${theme.accentText}`}><span className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold shadow-lg ${theme.numberBadge}`}>1</span> Input & Riset</h2>
-                <div className={`flex rounded-lg p-1 border w-full md:w-auto ${darkMode ? 'bg-black/40 border-white/10' : 'bg-slate-100 border-slate-200'}`}>
-                     <button onClick={() => setInputType('keyword')} className={`flex-1 md:flex-none px-3 py-1.5 text-xs font-bold rounded-md flex justify-center gap-2 items-center transition-all ${inputType === 'keyword' ? theme.buttonPrimary : theme.label}`}><Zap size={12}/> Keyword</button>
-                     <button onClick={() => setInputType('url')} className={`flex-1 md:flex-none px-3 py-1.5 text-xs font-bold rounded-md flex justify-center gap-2 items-center transition-all ${inputType === 'url' ? theme.buttonPrimary : theme.label}`}><LinkIcon size={12}/> Link</button>
-                     <button onClick={() => setInputType('jiplak')} className={`flex-1 md:flex-none px-3 py-1.5 text-xs font-bold rounded-md flex justify-center gap-2 items-center transition-all ${inputType === 'jiplak' ? theme.buttonPrimary : theme.label}`}><ScanEye size={12}/> Jiplak</button>
-                     <button onClick={() => setInputType('remix')} className={`flex-1 md:flex-none px-3 py-1.5 text-xs font-bold rounded-md flex justify-center gap-2 items-center transition-all ${inputType === 'remix' ? theme.buttonPrimary : theme.label}`}><Shuffle size={12}/> Remix</button>
+                {/* --- PERBAIKAN NAVIGATION BUTTON (GRID UNTUK MOBILE) --- */}
+                <div className={`grid grid-cols-4 md:flex rounded-lg p-1 border w-full md:w-auto gap-1 md:gap-0 justify-center ${darkMode ? 'bg-black/40 border-white/10' : 'bg-slate-100 border-slate-200'}`}>
+                     <button onClick={() => setInputType('keyword')} className={`flex-1 md:flex-none px-2 md:px-3 py-1.5 text-[10px] md:text-xs font-bold rounded-md flex justify-center gap-1 md:gap-2 items-center transition-all ${inputType === 'keyword' ? theme.buttonPrimary : theme.label}`}><Zap size={12}/> Keyword</button>
+                     <button onClick={() => setInputType('url')} className={`flex-1 md:flex-none px-2 md:px-3 py-1.5 text-[10px] md:text-xs font-bold rounded-md flex justify-center gap-1 md:gap-2 items-center transition-all ${inputType === 'url' ? theme.buttonPrimary : theme.label}`}><LinkIcon size={12}/> Link</button>
+                     <button onClick={() => setInputType('jiplak')} className={`flex-1 md:flex-none px-2 md:px-3 py-1.5 text-[10px] md:text-xs font-bold rounded-md flex justify-center gap-1 md:gap-2 items-center transition-all ${inputType === 'jiplak' ? theme.buttonPrimary : theme.label}`}><ScanEye size={12}/> Jiplak</button>
+                     <button onClick={() => setInputType('remix')} className={`flex-1 md:flex-none px-2 md:px-3 py-1.5 text-[10px] md:text-xs font-bold rounded-md flex justify-center gap-1 md:gap-2 items-center transition-all ${inputType === 'remix' ? theme.buttonPrimary : theme.label}`}><Shuffle size={12}/> Remix</button>
                 </div>
             </div>
             
-            <div className="p-6 relative z-10">
+            <div className="p-6 relative z-10 flex flex-col items-center">
                 {/* TIPS PENGGUNAAN BRACKET [ ] */}
-                <div className={`mb-4 text-[10px] md:text-xs flex items-start gap-2 opacity-80 ${darkMode ? 'text-lime-200' : 'text-slate-600'}`}>
+                <div className={`mb-4 text-[10px] md:text-xs flex items-start gap-2 opacity-80 w-full ${darkMode ? 'text-lime-200' : 'text-slate-600'}`}>
                    <Info size={14} className="shrink-0 mt-0.5"/>
                    <p><b>Tips Pro:</b> Gunakan tanda kurung siku <b>[ ... ]</b> untuk memberi instruksi gaya/target khusus tanpa mengganggu judul/link. <br/>Contoh: <i>"https://youtube.com/... [comic style]"</i> atau <i>"Mengenal T-Rex [chibi, 3d]"</i></p>
                 </div>
 
-                {fallbackUsed && <div className={`mb-4 border rounded-lg p-3 flex gap-3 items-center ${darkMode ? 'bg-red-900/20 border-red-500/50 text-red-400' : 'bg-orange-50 border-orange-200 text-orange-600'}`}><AlertTriangle className="shrink-0" size={16} /><p className="text-xs">Mode Manual (Offline/Fallback)</p></div>}
+                {fallbackUsed && <div className={`mb-4 border rounded-lg p-3 flex gap-3 items-center w-full ${darkMode ? 'bg-red-900/20 border-red-500/50 text-red-400' : 'bg-orange-50 border-orange-200 text-orange-600'}`}><AlertTriangle className="shrink-0" size={16} /><p className="text-xs">Mode Manual (Offline/Fallback)</p></div>}
                 
+                <div className="w-full mx-auto max-w-xl">
                 {inputType === 'remix' ? (
                    // --- UI REMIX MODE ---
-                   <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4">
+                   <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4 w-full">
                        <div 
                           onDragOver={(e)=>{e.preventDefault();setIsDragging(true)}} 
                           onDragLeave={(e)=>{e.preventDefault();setIsDragging(false)}} 
                           onDrop={handleRemixDrop}
                           onClick={() => remixInputRef.current?.click()} 
-                          className={`border-2 border-dashed rounded-2xl p-6 text-center cursor-pointer transition-all group ${isDragging ? 'border-purple-500 bg-purple-500/20' : (darkMode ? 'border-purple-500/30 hover:border-purple-400 bg-purple-900/10' : 'border-purple-300 hover:border-purple-500 bg-purple-50')}`}
+                          className={`border-2 border-dashed rounded-2xl p-6 text-center cursor-pointer transition-all group w-full ${isDragging ? 'border-purple-500 bg-purple-500/20' : (darkMode ? 'border-purple-500/30 hover:border-purple-400 bg-purple-900/10' : 'border-purple-300 hover:border-purple-500 bg-purple-50')}`}
                        >
                           {jiplakImage ? (
                               <div className="relative h-32 w-full">
@@ -897,18 +899,18 @@ export default function InfographicBuilder() {
                           <input type="file" ref={remixInputRef} onChange={handleRemixUpload} accept="image/*" className="hidden" />
                        </div>
 
-                       <div className="flex flex-col md:flex-row gap-3">
+                       <div className="flex flex-col md:flex-row gap-3 w-full">
                            <input 
                               type="text" 
                               value={remixQuery} 
                               onChange={(e) => setRemixQuery(e.target.value)} 
                               placeholder="2. Mau diubah jadi apa? (Misal: Stegosaurus [chibi])..." 
-                              className={`flex-1 border-2 rounded-xl px-4 py-3 outline-none font-medium transition-all ${theme.input}`}
+                              className={`flex-1 border-2 rounded-xl px-4 py-3 outline-none font-medium transition-all w-full ${theme.input}`}
                            />
                            <button 
                               onClick={executeRemix} 
                               disabled={isLoading || !jiplakImage || !remixQuery} 
-                              className={`px-6 py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2 hover:scale-105 active:scale-95 ${theme.buttonPrimary}`}
+                              className={`px-6 py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2 hover:scale-105 active:scale-95 w-full md:w-auto ${theme.buttonPrimary}`}
                            >
                               {isLoading ? <Loader2 className="animate-spin"/> : <Sparkles size={16}/>} Riset & Remix
                            </button>
@@ -920,7 +922,7 @@ export default function InfographicBuilder() {
                       onDragLeave={(e)=>{e.preventDefault();setIsDragging(false)}} 
                       onDrop={handleJiplakDrop}
                       onClick={() => jiplakInputRef.current?.click()} 
-                      className={`border-2 border-dashed rounded-2xl p-8 md:p-12 text-center cursor-pointer transition-all group ${isDragging ? 'border-cyan-500 bg-cyan-500/20' : (darkMode ? 'border-cyan-500/30 hover:border-cyan-400 bg-cyan-900/10' : 'border-blue-300 hover:border-blue-500 bg-blue-50')}`}
+                      className={`border-2 border-dashed rounded-2xl p-8 md:p-12 text-center cursor-pointer transition-all group w-full ${isDragging ? 'border-cyan-500 bg-cyan-500/20' : (darkMode ? 'border-cyan-500/30 hover:border-cyan-400 bg-cyan-900/10' : 'border-blue-300 hover:border-blue-500 bg-blue-50')}`}
                    >
                       {isLoading ? <Loader2 className="mx-auto animate-spin mb-4 text-cyan-500" size={40}/> : <ScanEye className="mx-auto mb-4 opacity-80 group-hover:scale-110 transition-transform text-cyan-500" size={40}/>}
                       <p className={`font-bold text-sm md:text-base ${theme.accentText}`}>{isLoading ? "AI Sedang Menganalisis Gambar..." : "UPLOAD / DRAG FOTO INFOGRAFIS"}</p>
@@ -928,11 +930,12 @@ export default function InfographicBuilder() {
                       <input type="file" ref={jiplakInputRef} onChange={handleJiplakUpload} accept="image/*" className="hidden" />
                    </div>
                 ) : (
-                   <div className="flex flex-col md:flex-row gap-3">
-                       <input type="text" value={inputType === 'keyword' ? keyword : manualUrl} onChange={(e) => inputType === 'keyword' ? setKeyword(e.target.value) : setManualUrl(e.target.value)} placeholder={inputType === 'keyword' ? "Topik (Misal: 7 Manfaat Kopi)..." : "Link YouTube/Artikel..."} className={`flex-1 border-2 rounded-xl px-4 py-3 outline-none font-medium transition-all ${theme.input}`}/>
-                       <button onClick={() => performResearch(inputType, inputType === 'keyword' ? keyword : manualUrl)} disabled={isLoading || (inputType==='keyword'?!keyword:!manualUrl)} className={`px-6 py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2 hover:scale-105 active:scale-95 ${theme.buttonPrimary}`}>{isLoading ? <Loader2 className="animate-spin"/> : <Globe size={16}/>} Riset</button>
+                   <div className="flex flex-col md:flex-row gap-3 w-full">
+                       <input type="text" value={inputType === 'keyword' ? keyword : manualUrl} onChange={(e) => inputType === 'keyword' ? setKeyword(e.target.value) : setManualUrl(e.target.value)} placeholder={inputType === 'keyword' ? "Topik (Misal: 7 Manfaat Kopi)..." : "Link YouTube/Artikel..."} className={`flex-1 border-2 rounded-xl px-4 py-3 outline-none font-medium transition-all w-full ${theme.input}`}/>
+                       <button onClick={() => performResearch(inputType, inputType === 'keyword' ? keyword : manualUrl)} disabled={isLoading || (inputType==='keyword'?!keyword:!manualUrl)} className={`px-6 py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2 hover:scale-105 active:scale-95 w-full md:w-auto ${theme.buttonPrimary}`}>{isLoading ? <Loader2 className="animate-spin"/> : <Globe size={16}/>} Riset</button>
                    </div>
                 )}
+                </div>
                 {statusMessage && <p className={`text-xs mt-3 text-center animate-pulse font-mono ${theme.accentText}`}>_ {statusMessage}</p>}
             </div>
           </section>
